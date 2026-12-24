@@ -60,8 +60,8 @@ booked AS (
     FROM Reservation res
     WHERE res.Hotel_ID = @hotel_id
       AND res.BookingStatus IN ('Pending', 'Confirmed')
-      AND res.StartDate <= @to
-      AND res.EndDate   >  @from
+      AND res.StartDate <  DATE_ADD(@to, INTERVAL 1 DAY)
+      AND res.EndDate   >= DATE_ADD(@from, INTERVAL 1 DAY)
     GROUP BY res.TypeID
 )
 SELECT

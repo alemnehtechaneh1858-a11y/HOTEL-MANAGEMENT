@@ -99,7 +99,7 @@ Strategy, from the strongest mechanism to the weakest:
 | R29 | Stays; Invoices | STAYS, RESERVATION, ROOM, INVOICELINE, INVOICES | Transaction (`crud_transaction_tests.sql`) | The same reason as R28. |
 | R30 | Receives | PAYMENT, INVOICES | Transaction with ROLLBACK (`crud_transaction_tests.sql`) | The test shows that after ROLLBACK the invoice is still Unpaid and the second payment is not saved. |
 
-## 7.2 Referential actions of the 18 foreign keys
+## 7.2 Referential actions of the 19 foreign keys
 
 | Foreign key | References | ON DELETE | ON UPDATE | Reason |
 |---|---|---|---|---|
@@ -114,6 +114,7 @@ Strategy, from the strongest mechanism to the weakest:
 | Reservation.Guest_ID | Guests | SET NULL | CASCADE | History is kept (R17). |
 | Reservation.TypeID | RoomType | RESTRICT | CASCADE | A room type in use cannot be deleted. |
 | Reservation.Hotel_ID | Hotels | RESTRICT | CASCADE | A hotel with reservations cannot be deleted. |
+| Reservation (Hotel_ID, Room_Number) | Room | RESTRICT | CASCADE | A room with reservations cannot be deleted. Room_Number may be NULL while no room is assigned. |
 | Stays.Reservation_ID | Reservation | RESTRICT | CASCADE | A reservation with a stay cannot be deleted. |
 | Stays.Invoice_ID | Invoices | RESTRICT | CASCADE | An invoice of a stay cannot be deleted. |
 | Stays (Hotel_ID, Room_Number) | Room | RESTRICT | CASCADE | A room with stays cannot be deleted. |
