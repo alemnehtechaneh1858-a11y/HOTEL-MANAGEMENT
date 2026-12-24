@@ -61,7 +61,7 @@ The database connection is implemented in `src/hotel/model/DatabaseConnection.ja
 
 ## Database summary
 
-- 16 tables, 18 foreign keys (each with ON DELETE and ON UPDATE), at least 15 sample rows in every table.
+- 16 tables, 19 foreign keys (each with ON DELETE and ON UPDATE), at least 15 sample rows in every table.
 - Constraints: PRIMARY KEY, FOREIGN KEY, NOT NULL, UNIQUE, CHECK and DEFAULT.
 - Business rules that compare rows or tables are enforced with 6 triggers (room capacity, room type of a reservation, hotel and room of a stay, overlapping stays, overlapping rate plans).
 - Operations that change several tables (check-in, check-out, payment) run inside transactions with COMMIT and ROLLBACK.
